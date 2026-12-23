@@ -5,7 +5,9 @@ body{margin:0;color:var(--ink);background:radial-gradient(ellipse 55rem 32rem at
 header,footer,nav,.brand{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding-block:1.3rem}
 header{border-bottom:1px solid var(--line)}
-a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+nav a,.brand,.cta{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 a:hover{text-decoration-thickness:2px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:4px}
 .brand{gap:.7rem;font-weight:690;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
@@ -59,14 +61,14 @@ main:not(:has(article:target)) #home{display:block}
 .hero p{max-width:23rem}
 .preview{width:min(100%,25rem);justify-self:end;display:block;border-radius:1rem;box-shadow:0 0 0 1px #ffffff2d,0 15px 35px #0006;overflow:hidden}
 .preview img{display:block;width:100%;height:auto}
-.cta{display:inline-flex;gap:.8rem;align-items:center;justify-content:center;padding:.63rem 1.32rem;font-weight:620;line-height:1.45;font-size:1rem;letter-spacing:-.01em;text-decoration:none;color:#18181b;background:var(--silver);border-radius:2rem;box-shadow:0 1px 4px #0004}
+.cta{display:inline-flex;width:max-content;flex:none;gap:.8rem;align-items:center;justify-content:center;padding:.63rem 1.32rem;font-weight:620;line-height:1.45;font-size:1rem;letter-spacing:-.01em;text-decoration:none;color:#18181b;background:var(--silver);border-radius:2rem;box-shadow:0 1px 4px #0004}
 .cta:hover{background:#fff}
 .hero .cta{margin-top:1.8rem}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid var(--line);padding:2.5rem 0 3rem}
 .features h2,.channel h2{font-size:1.27rem}
 .features p,.channel p{margin-top:.65rem;font-size:.98rem}
 .channel{display:flex;gap:1.5rem;align-items:center;justify-content:space-between}
-.channel .cta{flex:none;min-width:10rem;font-size:.93rem}
+.channel .cta{min-width:12rem;font-size:.93rem}
 .channel p{max-width:24rem}
 @media(max-width:730px){
  .hero{grid-template-columns:1fr;gap:2.1rem;text-align:center;padding:2.75rem 0}
@@ -82,7 +84,7 @@ main:not(:has(article:target)) #home{display:block}
 }
 @media(max-width:540px){
  header{flex-direction:column;gap:.65rem;padding:1rem 0}
- nav{gap:0;font-size:clamp(.76rem,3.6vw,.92rem)}
+ nav{gap:0;flex-wrap:wrap;justify-content:center;font-size:clamp(.76rem,3.6vw,.92rem)}
  nav a{padding:.38rem .52rem}
  .intro p,.hero p{font-size:1.04rem}
  footer{font-size:.8rem}
