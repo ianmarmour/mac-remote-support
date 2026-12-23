@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Control an Apple TV HD or Apple TV 4K from the menu bar of a Mac running macOS 13 or later.">
+<title>Support · Mac Remote for Apple TV</title>
+<style>
+:root{color-scheme:light dark;--ink:#142928;--sub:#455c5c;--paper:#fafbf8;--line:#cedbd6;--link:#00675c;--accent:#cfebe1;--button:#fff;--key:#f1f6f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.04rem/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(43rem,calc(100% - 2.5rem));margin-inline:auto}
+header,footer,nav,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding-block:1.4rem}
+header{border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:4px}
+.brand{gap:.55rem;font-weight:690;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.mark{height:2.2rem;width:2.2rem;border-radius:.68rem;background:var(--accent);display:grid;place-items:center}
+nav{gap:1.2rem;font-size:.94rem}nav a{padding-block:.5rem}nav a[aria-current]{text-decoration:none;font-weight:650;color:var(--ink)}
+.intro{padding-block:clamp(2.4rem,7vw,4.3rem) 2rem}
+h1,h2{line-height:1.14;text-wrap:balance;color:var(--ink);margin:0}
+h1{font-size:clamp(2.4rem,7.7vw,3.8rem);letter-spacing:-.052em;font-weight:730}
+h2{font-size:clamp(1.4rem,5.5vw,1.75rem);letter-spacing:-.035em;margin-bottom:1rem}
+.intro p{font-size:1.16rem;line-height:1.55;margin-top:1.25rem}
+.kicker{color:var(--link);font-weight:640;font-size:.94rem;display:block;margin-bottom:.7rem}
+section{padding:2rem 0;border-top:1px solid var(--line);scroll-margin-top:1rem}
+p{margin:1rem 0 0}
+p,li{color:var(--sub)}
+strong{font-weight:630;color:var(--ink)}
+ol{counter-reset:step;list-style:none;margin:1.4rem 0 0;padding:0}
+li{counter-increment:step;position:relative;padding-left:2.6rem}
+li+li{margin-top:1rem}
+li:before{content:counter(step);position:absolute;left:0;top:.05rem;background:var(--accent);color:var(--link);font-size:.92rem;line-height:1.85rem;text-align:center;border-radius:50%;width:1.85rem;font-weight:660}
+table{width:100%;border-collapse:collapse;margin-block:1.2rem;font-size:.97rem}
+td,th{padding:.58rem 0;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-size:.87rem;color:var(--sub)}tbody th{font-weight:500;width:51%;padding-right:.6rem}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.15rem .43rem;font:inherit;font-size:.89rem;background:var(--button);white-space:nowrap}
+pre{padding:1rem;border-radius:.7rem;background:var(--key);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;line-height:1.35;padding-block:.95rem;font-weight:610}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--link);font-size:1.35rem;font-weight:460;line-height:1}
+details[open] summary:after{content:"−"}details p{margin:.1rem 0 1.3rem}
+footer{font-size:.9rem;color:var(--sub);border-top:1px solid var(--line);margin-bottom:1.3rem}
+@media(max-width:390px){.wrap{width:calc(100% - 2rem)}nav{gap:.85rem}.brand{font-size:1rem}body{font-size:1rem}}
+@media(prefers-color-scheme:dark){:root{--ink:#f4faf8;--paper:#0d1918;--sub:#c1d2ce;--link:#8ee3c5;--line:#324642;--accent:#173e33;--button:#192824;--key:#192d28}.mark img{filter:invert(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html"><span class="mark"><img width="22" height="18" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAkCAYAAADy19hsAAABt0lEQVRYw+2XvUoDQRRGj0bETrTTRtBCQvzBvICNoHYqYmOTJn0eQTsLxYcIIrYiJiJ2NnZRm2gnWquBBAxE1iKzeF13k83uJDOgH1zm8s3AHO7Ond2FP6gRYBe4BuqA44m6mtsBRk3DrgNvPpAynlU4wCuwYQp2Eqi2ga0AgyrelVcFpkwAH7WBdRSkC1wRft4EcDkEsPdIuFEyAfzhA3cKpIFhFWngDP/K91xeiL0Wa/d91hsFLgp/EzgBjoE14V/aBLykvG1+V3JLza3qAO7XBH8noLxaUeOtjo10AbdSQo2fNgHPq/HCZ+5cjQtdLEooyfMoQd2my/Oz6a6wqOkc4IDvxy+VAA6x7FpzowxkgQma3wtZgt+IkdQXEziOIu3di1tCq3QBF4EZFcUQvhHJ87go/OUQvvE33VCHvhHJahWAlIpCCP//luhU/00XpG433aPI73VsNKAJOAe8iNxKhfljHhPrx7HoSFjVXEEK03RWVfhB5EFNNyfyWZHfRN00TtOVgGmV5/BvuiC/FGPfyEoBNcI1n4wakDQBDJCJAJwxBesqSfPD5glo+AA21FwBg5U1pi8JevevX5ILhQAAAABJRU5ErkJggg=="></span>Mac Remote</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <span class="kicker">Mac Remote for Apple TV</span>
+    <h1>Support</h1>
+    <p>Control an Apple TV HD or Apple TV 4K from the menu bar of a Mac running macOS 13 or later.</p>
+  </div>
+<section>
+  <h2>Pair your first Apple TV</h2>
+  <ol>
+    <li>Connect your Mac and Apple TV to the same local network. Open <strong>Mac Remote</strong> and choose whether to open it at login.</li>
+    <li>Allow local network access if macOS asks. Click the remote icon in the menu bar, then select your Apple TV under <strong>Choose a TV</strong>.</li>
+    <li>Enter the four digits shown on your TV. The remote reconnects automatically the next time you open it.</li>
+  </ol>
+  <p>To switch TVs, click the TV name at the top of the remote. Click outside the remote to hide it.</p>
+</section>
+<section>
+  <h2>Control playback and type</h2>
+  <p>Click an edge of the clickpad to move, click the center to select, or drag to swipe. Hold a control for a long press.</p>
+  <table aria-label="Keyboard shortcuts">
+    <thead><tr><th scope="col">Action</th><th scope="col">Key</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Move</th><td>Arrow keys</td></tr>
+      <tr><th scope="row">Select</th><td><kbd>Return</kbd></td></tr>
+      <tr><th scope="row">Back</th><td><kbd>Esc</kbd> or <kbd>Delete</kbd></td></tr>
+      <tr><th scope="row">Home</th><td><kbd>H</kbd></td></tr>
+      <tr><th scope="row">Play or pause</th><td><kbd>Space</kbd></td></tr>
+      <tr><th scope="row">Volume down or up</th><td><kbd>−</kbd> or <kbd>=</kbd></td></tr>
+    </tbody>
+  </table>
+  <p>Choose a text field on your Apple TV. When <strong>Type on Apple TV</strong> appears, use your Mac keyboard. Press Return or Escape to use remote shortcuts again.</p>
+</section>
+<section>
+  <h2>Troubleshooting</h2>
+  <details>
+    <summary>My Apple TV doesn’t show up</summary>
+    <p>Make sure both devices are on the same network. On macOS 15 or later, go to <strong>System Settings › Privacy &amp; Security › Local Network</strong> and allow Mac Remote to find devices. Quit and reopen the app.</p>
+  </details>
+  <details>
+    <summary>Pairing is off or the code doesn’t work</summary>
+    <p>Check the AirPlay access settings on your Apple TV. A TV restricted to members of its home may prevent code pairing. If you entered the wrong code, use the new one on the TV. If you renamed your TV, select it again and pair it under its new name.</p>
+  </details>
+  <details>
+    <summary>I don’t see Mac Remote in the Dock</summary>
+    <p>Look for the remote icon in the menu bar at the top of your screen. Click it to show the remote. To quit, right-click the icon and choose <strong>Quit Mac Remote</strong>.</p>
+  </details>
+  <details>
+    <summary>How do I change the login setting?</summary>
+    <p>Open <strong>System Settings › General › Login Items</strong> to change whether Mac Remote opens when you log in. When launched at login, it shows just the menu bar icon.</p>
+  </details>
+  <details>
+    <summary>How do I unpair my Mac?</summary>
+    <p>On your Apple TV, open <strong>Settings › Remotes and Devices</strong> and remove your Mac.</p>
+  </details>
+</section>
+<section id="contact">
+  <h2>Contact support</h2>
+  <p>Email support at <a href="mailto:ianmarmour@gmail.com">ianmarmour@gmail.com</a>. Include your macOS and tvOS versions, your Apple TV model, and what happened. Leave out pairing codes, your settings file, and any private text.</p>
+</section>
+</main>
+<footer>
+  <span>© 2026 Mac Remote</span>
+  <a href="privacy.html">Privacy policy</a>
+</footer>
+</div>
+</body>
+</html>
