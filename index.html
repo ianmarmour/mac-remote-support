@@ -3,32 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Control an Apple TV HD or Apple TV 4K from the menu bar of a Mac running macOS 13 or later.">
-<title>Mac Remote for Apple TV · Download and support</title>
 <meta name="theme-color" content="#111113">
+<meta name="description" content="Control your Apple TV from the menu bar on your Mac. Use the clickpad, keyboard shortcuts and text entry over your local network.">
+<title>Mac Remote for Apple TV</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=routes1">
 </head>
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="./"><img src="icon.png" width="38" height="38" alt="">Mac Remote</a>
-  <nav aria-label="Main"><a href="./" aria-current="page">Download</a><a href="#support">Support</a><a href="privacy.html">Privacy</a></nav>
+  <a class="brand" href="#home"><img src="icon.png" width="38" height="38" alt="">Mac Remote</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#download">Download</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
 </header>
 <main>
-  <div class="product">
-    <h1>Mac Remote for Apple&nbsp;TV</h1>
-    <p>Pause a movie, swipe through menus, or type a search from your Mac. Your remote lives in the menu bar.</p>
-    <div class="launch">
-      <a href="https://apps.apple.com/us/app/id6850955272">Mac App Store <span aria-hidden="true">↗</span></a>
-      <span>Coming soon · $0.99</span>
+<article id="home" tabindex="-1">
+  <div class="hero">
+    <div>
+      <h1>Mac Remote <span>for Apple TV</span></h1>
+      <p>Pause a movie, browse your apps, or type a search on your Mac. Your Apple TV remote is a click away in the menu bar.</p>
+      <a class="cta" href="#download">Download <span aria-hidden="true">↓</span></a>
     </div>
-    <p class="release">The store link will open once the app is released.</p>
-    <img class="screenshot" src="remote.jpg" width="1440" height="900" alt="Mac Remote connected to a TV, showing the clickpad, playback, power and volume controls below the menu bar.">
-    <p class="requires">Requires macOS 13 or later and an Apple TV HD or Apple TV 4K on the same network.</p>
+    <a class="preview" href="remote.jpg" aria-label="View the full screenshot"><img src="remote.jpg" width="400" height="250" style="max-width:100%;height:auto" alt="Mac Remote in the menu bar, with a clickpad, playback buttons and volume controls."></a>
   </div>
-<section id="support">
-  <span class="kicker">Support</span>
+  <div class="features">
+    <div><h2>Click or swipe</h2><p>Use the clickpad to move through menus. Click the center to select or drag to swipe.</p></div>
+    <div><h2>Type on your Mac</h2><p>Open a search field on Apple TV and type the title with your keyboard.</p></div>
+    <div><h2>Pair once</h2><p>Enter the code on your TV. Mac Remote reconnects over your local network without an account.</p></div>
+  </div>
+</article>
+<article id="download" tabindex="-1">
+  <div class="intro">
+    <h1>Download</h1>
+    <p>Mac Remote works on Macs running macOS 13 or later with an Apple TV HD or Apple TV 4K on the same local network.</p>
+  </div>
+  <section class="channel">
+    <div><h2>Mac App Store</h2><p>Coming soon for $0.99 in the US. The store link will open after release.</p></div>
+    <a class="cta" href="https://apps.apple.com/us/app/id6850955272">Mac App Store <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="channel">
+    <div><h2>GitHub</h2><p>No public build is available yet. Check the releases page for downloads.</p></div>
+    <a class="cta" href="https://github.com/ianmarmour/mac-remote-support/releases">GitHub Releases <span aria-hidden="true">↗</span></a>
+  </section>
+</article>
+<article id="support" tabindex="-1">
+  <div class="intro">
+    <h1>Support</h1>
+    <p>Get started with Mac Remote, learn the keyboard shortcuts, or find help with pairing.</p>
+  </div>
+<section>
   <h2>Pair your first Apple TV</h2>
   <ol>
     <li>Connect your Mac and Apple TV to the same local network. Open <strong>Mac Remote</strong> and choose whether to open it at login.</li>
@@ -75,15 +102,51 @@
     <p>On your Apple TV, open <strong>Settings › Remotes and Devices</strong> and remove your Mac.</p>
   </details>
 </section>
-<section id="contact">
+<section>
   <h2>Contact support</h2>
   <p>Email support at <a href="mailto:ianmarmour@gmail.com">ianmarmour@gmail.com</a>. Include your macOS and tvOS versions, your Apple TV model, and what happened.</p>
 </section>
+</article>
+<article id="privacy" tabindex="-1">
+  <div class="intro">
+    <h1>Privacy policy</h1>
+    <p>Mac Remote collects no customer data. It works on your local network and sends no data to the developer. It has no ads, tracking, or third-party analytics.</p>
+  </div>
+<section>
+  <h2>What your devices exchange</h2>
+  <p>Mac Remote uses Bonjour to find Apple TVs on your local network. It reads their names, models, local network addresses, and pairing availability to display the device list.</p>
+  <p>When you pair, the app uses the code on your TV to establish a connection. It shares your Mac’s computer name, or the name “Mac Remote,” and a pairing identifier with your Apple TV so it can recognize your Mac.</p>
+  <p>Remote commands and edits to a TV text field travel directly to the paired Apple TV over an encrypted connection. Your Mac can display the current text the TV sends back. The app processes that text in memory. The app or service you use on the TV may handle the text under its own privacy policy.</p>
+</section>
+<section>
+  <h2>What stays on your Mac</h2>
+  <p><strong>Settings.</strong> The app stores TV names, device identifiers, pairing keys, the last TV you selected, and whether you answered the login prompt. These settings let you reconnect without entering a new code each time. The settings stay on your Mac until you delete them.</p>
+  <p><strong>Clicks and keyboard input.</strong> Mac Remote checks mouse clicks and pointer position to close the remote when you click outside it. It handles keyboard shortcuts and text input when the remote has keyboard focus.</p>
+  <p><strong>Diagnostics.</strong> The app replaces its local log each time it starts. The log can include device names, models, local network addresses, connection events, timings, window and login events, and errors. The app does not log pairing codes, private keys, or the text you type. It does not send the log to the developer.</p>
+</section>
+<section>
+  <h2>Email and privacy questions</h2>
+  <p>If you contact support at <a href="mailto:ianmarmour@gmail.com">ianmarmour@gmail.com</a>, we use your email address and the details you choose to send to help resolve your request. You can use the same address to ask about or request deletion of your correspondence.</p>
+</section>
+</article>
 </main>
 <footer>
   <span>© 2026 Mac Remote</span>
-  <a href="privacy.html">Privacy policy</a>
+  <a href="#privacy">Privacy policy</a>
 </footer>
 </div>
+<script>
+function showPage() {
+  const links = Array.from(document.querySelectorAll("nav a"));
+  const active = links.find(link => link.hash === location.hash) || links[0];
+  for (const link of links) link.removeAttribute("aria-current");
+  active.setAttribute("aria-current", "page");
+  document.title = (active.hash === "#home" ? "" : active.textContent + " · ") + "Mac Remote for Apple TV";
+  if (location.hash) document.getElementById(active.hash.slice(1)).focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showPage);
+showPage();
+</script>
 </body>
 </html>
