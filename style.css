@@ -52,3 +52,23 @@ kbd{box-shadow:inset 0 1px 0 #ffffff24,0 1px 2px #0006}
  body{font-size:1rem}
 }
 @media(forced-colors:active){h1{background:none;color:CanvasText}}
+.brand img{margin-left:-.26rem}
+.brand{gap:.4rem}
+.product{text-align:center;padding:clamp(2.6rem,6vw,4rem) 0 2.1rem}
+.product h1{font-size:clamp(2.5rem,6.5vw,3.9rem);letter-spacing:-.055em;line-height:1.12}
+.product>p{margin:.95rem auto 0;max-width:32rem;line-height:1.55;font-size:1.16rem;text-wrap:balance}
+.launch{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1.65rem;font-size:.96rem}
+.launch a{background:var(--silver);color:#17171a;font-weight:640;text-decoration:none;border-radius:2rem;padding:.58rem 1.2rem;box-shadow:0 2px 6px #0005}
+.launch a:hover{background:#fff}
+.launch a span{padding-left:.26rem}
+.product .release{font-size:.83rem;color:#aaaab2}
+.screenshot{display:block;width:100%;height:auto;margin:2rem 0 0;border-radius:1.15rem;box-shadow:0 0 0 1px #ffffff2b,0 14px 36px #0003}
+.product .requires{font-size:.95rem;max-width:none;margin:1.15rem auto 0}
+@media(max-width:520px){
+ header{flex-direction:column;gap:.85rem;padding-block:.85rem}
+ .product h1{font-size:clamp(2.15rem,10vw,3rem)}
+ .launch{gap:.85rem;font-size:.88rem}
+ .product>p:not(.release,.requires){font-size:1.05rem}
+ .product .requires{font-size:.88rem}
+ .product .release{font-size:.78rem}
+}
